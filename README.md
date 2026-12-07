@@ -12,13 +12,13 @@
 
 | 仓库 | 它做什么 | 一句话记法 |
 |---|---|---|
-| [chatdata-agent](https://github.com/liusongboyy/chatdata-agent) | 中文问数。业务人员提问，得到表格 / 图表 / 结论 | **模型只产出查询意图，SQL 由确定性渲染器生成** |
-| [guarddata-agent](https://github.com/liusongboyy/guarddata-agent) | 数据质量监控。发现异常，做确定性下钻归因 | **判定是算术，模型只负责措辞** |
-| [iam-platform](https://github.com/liusongboyy/iam-platform) | 统一的用户 / 组织 / 角色 / 权限平台 | **差异点是组织层级的数据权限** |
+| [chatdata-agent](https://github.com/ai-data-org/chatdata-agent) | 中文问数。业务人员提问，得到表格 / 图表 / 结论 | **模型只产出查询意图，SQL 由确定性渲染器生成** |
+| [guarddata-agent](https://github.com/ai-data-org/guarddata-agent) | 数据质量监控。发现异常，做确定性下钻归因 | **判定是算术，模型只负责措辞** |
+| [iam-platform](https://github.com/ai-data-org/iam-platform) | 统一的用户 / 组织 / 角色 / 权限平台 | **差异点是组织层级的数据权限** |
 
 三者是**独立产品**，不是同一个应用的三个模块：
 
-- 数据质量**不复用**问数的语义建模，它自带建模（[ADR-0001](https://github.com/liusongboyy/guarddata-agent/blob/main/docs/adr/0001-independent-product-own-modeling.md)）
+- 数据质量**不复用**问数的语义建模，它自带建模（[ADR-0001](https://github.com/ai-data-org/guarddata-agent/blob/main/docs/adr/0001-independent-product-own-modeling.md)）
 - 问数**不内置**账号中心，它只依赖 IAM 的 `iam-client`
 - IAM **不内置任何应用**，问数与数据质量都以「应用」的身份注册进来
 
@@ -62,7 +62,7 @@ flowchart TB
 
 ```bash
 # ① iam-platform —— 先装 SDK，再起服务
-git clone https://github.com/liusongboyy/iam-platform.git
+git clone https://github.com/ai-data-org/iam-platform.git
 cd iam-platform
 mvn -DskipTests install -pl iam-client -am     # 下游就靠这一步
 # 建库、起服务见它的 docs/local-dev.md（:9000）
@@ -70,7 +70,7 @@ mvn -DskipTests install -pl iam-client -am     # 下游就靠这一步
 
 ```bash
 # ② chatdata-agent（问数）
-git clone https://github.com/liusongboyy/chatdata-agent.git
+git clone https://github.com/ai-data-org/chatdata-agent.git
 cd chatdata-agent
 docker compose up -d        # MySQL 13306 / Redis 16379
 cp .env.example .env        # 填数据库密码与 LLM Key
@@ -79,7 +79,7 @@ cp .env.example .env        # 填数据库密码与 LLM Key
 
 ```bash
 # ③ guarddata-agent（数据质量）
-git clone https://github.com/liusongboyy/guarddata-agent.git
+git clone https://github.com/ai-data-org/guarddata-agent.git
 cd guarddata-agent
 docker compose up -d        # MySQL 13307 / Redis 16380
 cp .env.example .env
